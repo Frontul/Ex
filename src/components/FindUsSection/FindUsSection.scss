@@ -1,0 +1,246 @@
+@import "../../index.css";
+
+/* === Основна секція === */
+.findus-section {
+    background: #ffffff;
+    padding: 100px 0;
+    display: flex;
+    justify-content: center;
+    overflow: hidden;
+    opacity: 0;
+    transform: translateY(60px);
+    transition: all 1.2s ease-out;
+
+    &.visible {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* === Контейнер === */
+.findus-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1200px;
+    width: 94%;
+    gap: 60px;
+    flex-wrap: wrap;
+    position: relative;
+}
+
+/* === Мапа === */
+.findus-map {
+    flex: 0.6;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    .map-wrapper {
+        width: 650px;
+        height: 600px;
+        border-radius: 20px;
+        overflow: hidden;
+        box-shadow: 0 10px 35px rgba(113, 51, 221, 0.12);
+        position: relative;
+        background: #f7f6fc;
+
+        iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+            filter: brightness(0.98) contrast(1.03);
+            transition: transform 0.6s ease;
+        }
+
+        &:hover iframe {
+            transform: scale(1.02);
+        }
+
+        /* === Логотип у центрі === */
+        .fox-marker {
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 10;
+
+            img {
+                width: 50px;
+                height: 50px;
+                border-radius: 50%;
+                box-shadow: 0 0 35px rgba(113, 51, 221, 0.4);
+                background: #fff;
+                padding: 8px;
+                transition: transform 0.4s ease, box-shadow 0.4s ease;
+
+                &:hover {
+                    transform: scale(1.1);
+                    box-shadow: 0 0 50px rgba(231, 240, 136, 0.6);
+                }
+            }
+        }
+    }
+}
+
+/* === Контактна інформація === */
+.findus-info {
+    flex: 0.4;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 25px;
+    position: relative;
+    z-index: 2;
+
+    h2 {
+        font-size: 3rem;
+        font-weight: 700;
+        color: var(--brand-violet);
+        margin-bottom: 10px;
+
+        span {
+            color: var(--dark-blau);
+        }
+    }
+
+    .info-box {
+        position: relative;
+        background: linear-gradient(145deg, #ffffff, #faf8ff);
+        border-radius: 20px;
+        border: 1px solid rgba(113, 51, 221, 0.15);
+        box-shadow: 0 10px 45px rgba(113, 51, 221, 0.12);
+        padding: 35px 28px;
+        overflow: hidden;
+        transition: all 0.6s ease;
+        cursor: default;
+
+        &:hover {
+            box-shadow: 0 15px 60px rgba(113, 51, 221, 0.25);
+            transform: translateY(-3px);
+        }
+
+        /* === Зовнішнє світло === */
+        .info-glow {
+            position: absolute;
+            top: -30%;
+            left: -20%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(113, 51, 221, 0.1), transparent 70%);
+            filter: blur(50px);
+            z-index: 1;
+            animation: glowBreath 5s ease-in-out infinite alternate;
+        }
+
+        /* === Внутрішнє сяйво === */
+        .info-inner-glow {
+            position: absolute;
+            right: -40%;
+            bottom: -40%;
+            width: 250%;
+            height: 250%;
+            background: radial-gradient(circle, rgba(231, 240, 136, 0.12), transparent 70%);
+            filter: blur(50px);
+            z-index: 1;
+            animation: glowBreath 7s ease-in-out infinite alternate;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            margin-bottom: 18px;
+            position: relative;
+            z-index: 2;
+
+            .icon {
+                font-size: 1.8rem;
+                color: var(--brand-violet);
+                margin-top: 3px;
+            }
+
+            h4 {
+                color: var(--brand-violet);
+                margin: 0;
+                font-size: 1.4rem;
+                font-weight: 600;
+            }
+
+            p {
+                color: var(--dark-violet);
+                margin: 3px 0 0;
+                font-size: 1.2rem;
+            }
+        }
+
+        .decor-line {
+            width: 60%;
+            height: 2px;
+            background: linear-gradient(90deg, var(--brand-violet), var(--soft-yellow));
+            opacity: 0.6;
+            border-radius: 2px;
+            margin-top: 15px;
+            z-index: 2;
+            position: relative;
+        }
+    }
+}
+
+/* === Анімація дихання === */
+@keyframes glowBreath {
+    0% {
+        opacity: 0.4;
+        transform: scale(1);
+    }
+
+    100% {
+        opacity: 0.9;
+        transform: scale(1.05);
+    }
+}
+
+/* === Адаптив === */
+@media (max-width: 1000px) {
+    .findus-container {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .findus-map .map-wrapper {
+        width: 100%;
+        max-width: 600px;
+        height: 400px;
+    }
+
+    .findus-info {
+        width: 100%;
+        text-align: center;
+    }
+
+    .decor-line {
+        margin: 15px auto 0;
+    }
+}
+
+.findus-section.highlight {
+    animation: glowPulse 2.5s ease-out;
+}
+
+@keyframes glowPulse {
+    0% {
+        box-shadow: 0 0 0px rgba(231, 240, 136, 0);
+    }
+
+    30% {
+        box-shadow: 0 0 50px rgba(231, 240, 136, 0.7);
+    }
+
+    60% {
+        box-shadow: 0 0 30px rgba(113, 51, 221, 0.5);
+    }
+
+    100% {
+        box-shadow: 0 0 0px rgba(231, 240, 136, 0);
+    }
+}

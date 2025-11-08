@@ -1,0 +1,65 @@
+/* === 🌟 Соцпанель SwiftFox === */
+.social-sidebar {
+    position: fixed;
+    right: 25px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    z-index: 1200;
+    transition: opacity 0.5s ease, transform 0.5s ease;
+
+    &.hidden {
+        opacity: 0;
+        pointer-events: none;
+        transform: translateY(-40%);
+    }
+
+    .icon {
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        color: #fff;
+        font-size: 1.3rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.3s ease;
+        box-shadow: 0 0 12px rgba(112, 50, 220, 0.3);
+
+        &.whatsapp {
+            background:#7133dd;
+            box-shadow: 0 0 15px rgba(37, 211, 102, 0.4);
+        }
+
+        &.telegram {
+            background: #3e33dd;
+            box-shadow: 0 0 15px rgba(34, 158, 217, 0.4);
+        }
+
+        &.phone {
+            background: linear-gradient(135deg, #f1f187, #f0edaa);
+            color: #7133dd;
+            box-shadow: 0 0 15px rgba(255, 224, 130, 0.5);
+        }
+
+        &:hover {
+            transform: scale(1.1) rotate(8deg);
+            box-shadow: 0 0 25px rgba(231, 240, 136, 0.8);
+        }
+    }
+}
+
+/* 📱 Адаптив */
+@media (max-width: 768px) {
+    .social-sidebar {
+        right: 10px;
+
+        .icon {
+            width: 42px;
+            height: 42px;
+            font-size: 1.1rem;
+        }
+    }
+}

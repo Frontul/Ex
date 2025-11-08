@@ -1,0 +1,130 @@
+/* === 🌸 Імпорт гарного шрифту === */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+/* === 🎨 Фірмова палітра === */
+:root {
+  --dark-violet: #0a0228;
+  /* фон, акценти */
+  --dark-blau: #25206f;
+    /* фон, акценти */
+  --brand-violet: #7133dd;
+  /* основний фіолет */
+  --soft-yellow: #e7f088;
+  /* ніжно-жовтий */
+  --text-light: rgba(255, 255, 255, 0.85);
+  --transition: all 0.3s ease;
+}
+
+/* === 🧭 Базові стилі === */
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background-color: #fff;
+  color: var(--dark-violet);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  line-height: 1.5;
+}
+
+/* === 📦 Контейнер для всіх секцій === */
+.container {
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+  position: relative;
+  box-sizing: border-box;
+}
+
+/* === 📏 Вирівнювання секцій === */
+section {
+  padding: 80px 0;
+  box-sizing: border-box;
+}
+
+/* === 🌿 Заголовки === */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-weight: 600;
+  color: var(--brand-violet);
+  margin-bottom: 1rem;
+}
+
+/* === 💬 Посилання === */
+a {
+  color: var(--brand-violet);
+  text-decoration: none;
+  transition: var(--transition);
+}
+
+a:hover {
+  color: var(--soft-yellow);
+}
+
+/* === 🔘 Кнопки — глобальний стиль === */
+button {
+  font-family: 'Poppins', sans-serif;
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: var(--transition);
+  padding: 0.9rem 1.8rem;
+  font-weight: 600;
+  font-size: 1rem;
+}
+
+button.primary {
+  background: linear-gradient(90deg, var(--brand-violet), #9e6eff);
+  color: #fff;
+  box-shadow: 0 0 15px rgba(113, 51, 221, 0.5);
+}
+
+button.primary:hover {
+  box-shadow: 0 0 25px rgba(231, 240, 136, 0.7);
+  transform: scale(1.05);
+}
+
+button.accent {
+  background: linear-gradient(90deg, var(--soft-yellow), #fff7c5);
+  color: var(--dark-violet);
+  box-shadow: 0 0 15px rgba(231, 240, 136, 0.5);
+}
+
+button.accent:hover {
+  background: linear-gradient(90deg, #fff9b8, #f9ffcf);
+  box-shadow: 0 0 25px rgba(231, 240, 136, 0.7);
+  transform: scale(1.05);
+}
+
+/* === ✨ Анімація плавної появи === */
+.fade-in {
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeIn 1.2s forwards ease;
+}
+
+@keyframes fadeIn {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* === 📱 Адаптивність === */
+@media (max-width: 768px) {
+  .container {
+    width: 95%;
+  }
+
+  section {
+    padding: 40px 0;
+  }
+}
+
+/* === 🌼 Гармонійна поведінка елементів === */
+* {
+  box-sizing: border-box;
+}

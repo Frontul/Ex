@@ -1,0 +1,27 @@
+{
+  "files": {
+    "main.css": "/static/css/main.bd3f7ded.css",
+    "main.js": "/static/js/main.7cb1bf6c.js",
+    "static/js/453.0d3348f0.chunk.js": "/static/js/453.0d3348f0.chunk.js",
+    "static/media/fox1.png": "/static/media/fox1.0a16b86c36b097cf4b4c.png",
+    "static/media/train.jpeg": "/static/media/train.404f9e03a1bbbf62861d.jpeg",
+    "static/media/sea.jpeg": "/static/media/sea.bdd6b35b878767658b67.jpeg",
+    "static/media/oversize.jpeg": "/static/media/oversize.2fa95229e425c80604f4.jpeg",
+    "static/media/fox.mp4": "/static/media/fox.c98735b40bd4265c314b.mp4",
+    "static/media/cargo.jpeg": "/static/media/cargo.27b75dfb405f994a9980.jpeg",
+    "static/media/auto.jpeg": "/static/media/auto.61117cdfe2d4d2b5a850.jpeg",
+    "static/media/avia.jpeg": "/static/media/avia.1ce35e0903328ee268db.jpeg",
+    "static/media/temperature.jpeg": "/static/media/temperature.7147a3f49e26f07d90f1.jpeg",
+    "static/media/danger.jpeg": "/static/media/danger.a9efe296972a8f263f4f.jpeg",
+    "static/media/map-img.png": "/static/media/map-img.05e6ce2f89fc5f2eef84.png",
+    "static/media/customs.jpeg": "/static/media/customs.f4dbdfb89fdd2952bbbe.jpeg",
+    "index.html": "/index.html",
+    "main.bd3f7ded.css.map": "/static/css/main.bd3f7ded.css.map",
+    "main.7cb1bf6c.js.map": "/static/js/main.7cb1bf6c.js.map",
+    "453.0d3348f0.chunk.js.map": "/static/js/453.0d3348f0.chunk.js.map"
+  },
+  "entrypoints": [
+    "static/css/main.bd3f7ded.css",
+    "static/js/main.7cb1bf6c.js"
+  ]
+}

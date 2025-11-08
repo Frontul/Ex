@@ -1,0 +1,165 @@
+.news-section {
+    background: #faf9ff;
+    padding: 40px 20px 0;
+    text-align: center;
+    border-radius: 24px 24px 0 0;
+    box-shadow: 0 0 20px rgba(113, 51, 221, 0.05);
+    position: relative;
+    overflow: hidden;
+    margin-bottom: 0;
+
+    /* плавний перехід у футер */
+    &::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        bottom: -80px;
+        width: 100%;
+        height: 100px;
+        background: linear-gradient(180deg,
+                #faf9ff 0%,
+                #1b0c3a 100%);
+        /* колір фону футера */
+        z-index: 1;
+    }
+
+    /* 🌟 Декоративна лінія */
+    &::before {
+        content: "";
+        display: block;
+        width: 60px;
+        height: 4px;
+        background: linear-gradient(90deg, #e7f088, #f9c80e);
+        border-radius: 4px;
+        margin: 0 auto 18px;
+        box-shadow: 0 0 10px rgba(249, 200, 14, 0.5);
+        animation: glowPulse 4s ease-in-out infinite;
+    }
+
+    @keyframes glowPulse {
+
+        0%,
+        100% {
+            box-shadow: 0 0 8px rgba(249, 200, 14, 0.4);
+            transform: scaleX(1);
+            opacity: 0.9;
+        }
+
+        50% {
+            box-shadow: 0 0 18px rgba(249, 200, 14, 0.7);
+            transform: scaleX(1.05);
+            opacity: 1;
+        }
+    }
+
+    h2 {
+        font-size: 3rem;
+        color: var(--dark-violet);
+        margin-bottom: 20px;
+        font-weight: 700;
+        letter-spacing: 0.5px;
+    }
+
+    .update-banner {
+        display: inline-block;
+        background: rgba(113, 51, 221, 0.05);
+        border: 1px solid rgba(113, 51, 221, 0.15);
+        border-radius: 10px;
+        padding: 8px 16px;
+        color: var(--dark-blau);
+        font-size: 0.9rem;
+        margin-bottom: 35px;
+
+        .highlight {
+            color: var(--brand-violet);
+            font-weight: 600;
+        }
+    }
+
+    .news-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 25px;
+        max-width: 1100px;
+        margin: 0 auto;
+
+        @media (max-width: 900px) {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        @media (max-width: 600px) {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    /* 💛 Картки новин */
+    .news-card {
+        background: #ffffff;
+        border-radius: 16px;
+        overflow: hidden;
+        border: 3px solid rgba(113, 51, 221, 0.15);
+        transition: all 0.4s ease;
+        position: relative;
+        z-index: 1;
+        box-shadow: 0 6px 18px rgba(231, 240, 136, 0.1);
+
+        &:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 38px rgba(225, 237, 141, 0.35);
+            border-color: rgba(231, 240, 136, 0.4);
+        }
+
+        a {
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            color: var(--dark-violet);
+            text-decoration: none;
+        }
+
+        .image-wrap {
+            height: 140px;
+            overflow: hidden;
+            background: #f5f4fb;
+
+            img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                transition: transform 0.4s ease;
+            }
+
+            &:hover img {
+                transform: scale(1.05);
+            }
+        }
+
+        .news-content {
+            padding: 16px;
+            text-align: left;
+
+            h3 {
+                font-size: 1rem;
+                color: var(--brand-violet);
+                margin-bottom: 8px;
+            }
+
+            p {
+                font-size: 0.9rem;
+                color: #444;
+                line-height: 1.5;
+                margin-bottom: 10px;
+            }
+
+            .read-more {
+                font-weight: 600;
+                color: var(--dark-blau);
+                transition: color 0.3s ease;
+
+                &:hover {
+                    color: var(--brand-violet);
+                }
+            }
+        }
+    }
+}

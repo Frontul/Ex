@@ -1,0 +1,214 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap");
+
+:root {
+    --soft-yellow: #e7f088;
+    --dark-violet: #0a0228;
+    --text-light: #ffffff;
+}
+
+/* === Основний футер === */
+.footer {
+    position: relative;
+    background: linear-gradient(135deg, var(--dark-violet) 0%, #00070b 100%);
+    color: var(--text-light);
+    padding: 80px 0 0;
+    font-family: "Poppins", sans-serif;
+    box-shadow: 0 -10px 25px rgba(10, 2, 40, 0.3);
+    overflow: hidden;
+    z-index: 1001;
+}
+
+.footer__overlay {
+    background: rgba(0, 7, 11, 0.45);
+    backdrop-filter: blur(4px);
+}
+
+.footer__container {
+    max-width: 1350px;
+    width: 94%;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 20px;
+    padding-bottom: 10px;
+}
+
+/* === Лого та текст === */
+.footer__left {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+
+    .footer__logo {
+        width: 140px;
+        filter: drop-shadow(0 0 25px rgba(231, 240, 136, 0.8)) drop-shadow(0 0 25px rgba(113, 51, 221, 0.5));
+        transition: transform 0.4s ease;
+
+        &:hover {
+            transform: scale(1.08);
+        }
+    }
+
+    .footer__brand {
+        display: flex;
+        flex-direction: column;
+        line-height: 1.1;
+
+        .brand-line {
+            font-size: 20px;
+            font-weight: 500;
+            color: var(--soft-yellow);
+            text-shadow: 0 0 12px rgba(231, 240, 136, 0.5);
+        }
+
+        .accent {
+            color: #fff;
+            text-shadow: 0 0 12px rgba(113, 51, 221, 0.7);
+            font-size: 18px;
+        }
+    }
+}
+
+/* === Контакти === */
+.footer__contact-block {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+}
+
+.footer__contact-inner {
+    background: rgba(10, 2, 40, 0.7);
+    border: 2px solid rgba(231, 240, 136, 0.4);
+    border-radius: 16px;
+    box-shadow: 0 0 25px rgba(231, 240, 136, 0.25);
+    padding: 25px 25px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-width: 440px;
+    width: 100%;
+    transition: all 0.3s ease;
+
+    &:hover {
+        box-shadow: 0 0 40px rgba(231, 240, 136, 0.5);
+        transform: translateY(-3px);
+    }
+
+    .contact-item {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+
+        .icon {
+            color: var(--soft-yellow);
+            font-size: 22px;
+            margin-top: 4px;
+        }
+
+        h4 {
+            font-size: 15px;
+            color: var(--soft-yellow);
+            margin-bottom: 4px;
+        }
+
+        p {
+            font-size: 14px;
+            margin: 0;
+
+            a {
+                color: #fff;
+                text-decoration: none;
+
+                &:hover {
+                    color: var(--soft-yellow);
+                    text-shadow: 0 0 6px rgba(231, 240, 136, 0.6);
+                }
+            }
+        }
+    }
+}
+
+/* === Навігація === */
+.footer__nav {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 14px;
+    margin-right: 70px;
+    margin-top: 50px;
+
+    .footer__link {
+        color: #fff;
+        text-decoration: none;
+        text-transform: uppercase;
+        font-size: 16px;
+        font-weight: 600;
+        transition: 0.3s;
+
+        &:hover {
+            color: var(--soft-yellow);
+            text-shadow: 0 0 10px rgba(231, 240, 136, 0.7);
+            transform: translateX(5px);
+        }
+    }
+}
+
+/* === Нижня частина === */
+.footer__bottom {
+    background: rgba(0, 0, 0, 0.3);
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 15px 0;
+}
+
+.footer__bottom-container {
+    max-width: 1350px;
+    width: 94%;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 13px;
+}
+
+.footer__socials {
+    display: flex;
+    gap: 15px;
+
+    a {
+        color: rgba(255, 255, 255, 0.8);
+        font-size: 18px;
+        transition: 0.3s;
+
+        &:hover {
+            color: var(--soft-yellow);
+            transform: translateY(-2px);
+        }
+    }
+}
+
+/* === Адаптив === */
+@media (max-width: 768px) {
+    .footer__container {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+
+    .footer__nav {
+        align-items: center;
+        margin-right: 0;
+    }
+
+    .footer__left {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .footer__bottom-container {
+        flex-direction: column;
+        gap: 10px;
+    }
+}

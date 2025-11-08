@@ -1,0 +1,143 @@
+.main-section {
+  width: 100%;
+  max-width: 1200px;
+  margin: 3rem auto;
+  text-align: center;
+  position: relative;
+  color: var(--dark-violet);
+
+  h2 {
+    font-size: 2.6rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    color: var(--dark-blau);
+
+    .brand {
+      color: var(--brand-violet);
+    }
+
+    .star {
+      color: #ebf670;
+      font-size: 2.5rem;
+      text-shadow: 0 0 30px var(--soft-yellow);
+    }
+  }
+
+  .subtitle {
+    font-size: 1.5rem;
+    color: var(--dark-violet);
+    opacity: 1;
+    margin-bottom: 3rem;
+  }
+
+  /* Слайдер */
+  .services__slider {
+    position: relative;
+    overflow: hidden;
+    border-radius: 1.5rem;
+    background: linear-gradient(180deg, #f9f9ff, #fafaff);
+    box-shadow: 0 0 30px rgba(113, 51, 221, 0.1);
+  }
+
+  .services__track {
+    display: flex;
+    transition: transform 1s ease, opacity 0.5s ease;
+    opacity: 1;
+
+    &.fade {
+      opacity: 0.5;
+    }
+  }
+
+  .services__item {
+    flex: 0 0 calc(100% / 3);
+    padding: 0.75rem;
+    transition: transform 0.4s ease;
+    position: relative;
+    border-radius: 1rem;
+
+    img {
+      width: 100%;
+      height: 340px;
+      object-fit: cover;
+      border-radius: 1rem;
+      filter: brightness(0.85);
+      transition: 0.5s ease;
+    }
+
+    h3 {
+      position: absolute;
+      bottom: 1rem;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(219, 216, 220, 0.85);
+      padding: 0.6rem 1.6rem;
+      border-radius: 1rem;
+      color: var(--brand-violet);
+      font-weight: 600;
+      font-size: 1.1rem;
+      box-shadow: 0 0 15px rgba(231, 240, 136, 0.3);
+    }
+
+    &:hover {
+      transform: scale(1.05);
+
+      img {
+        filter: brightness(1);
+      }
+    }
+  }
+
+  /* === 🌟 ПРИКЛЕЄНІ КНОПКИ === */
+  .sticky-buttons {
+    position: fixed;
+    bottom: 100px;
+    left: 0;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+    z-index: 1001;
+    backdrop-filter: blur(10px);
+    padding: 0.8rem 0;
+    opacity: 0;
+    pointer-events: none;
+    transition: all 1s cubic-bezier(0.25, 1.25, 0.5, 1.1);
+
+    &.visible {
+      bottom: 20px;
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    button {
+      font-size: 1rem;
+      padding: 0.9rem 1.8rem;
+      font-weight: 600;
+      border-radius: 50px;
+      transition: all 0.4s ease;
+      animation: pulse 4s infinite ease-in-out;
+    }
+  }
+
+  @keyframes pulse {
+    0% {
+      transform: scale(1);
+    }
+
+    50% {
+      transform: scale(1.03);
+    }
+
+    100% {
+      transform: scale(1);
+    }
+  }
+
+  /* Адаптив */
+  @media (max-width: 900px) {
+    .services__item {
+      flex: 0 0 100%;
+    }
+  }
+}

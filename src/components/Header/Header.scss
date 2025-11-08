@@ -1,0 +1,409 @@
+.header {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+  background: linear-gradient(135deg, #0a0228 0%, #00070b 100%);
+  color: #fff;
+}
+
+/* === Верхня панель === */
+.header__container {
+  max-width: 1200px;
+  width: 90%;
+  margin: 0 auto;
+  padding: 36px 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  z-index: 3;
+  position: relative;
+}
+
+/* 🦊 Лого + назва */
+.header__brandbox {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.header__logo {
+  width: 95px;
+  filter: drop-shadow(0 0 10px rgba(231, 240, 136, 0.8));
+}
+
+.header__brand {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.05;
+}
+
+.brand-line {
+  font-size: 1rem;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: 0.05em;
+}
+
+.brand-line--accent {
+  color: #e7f088;
+}
+
+/* 🔗 Навігація */
+.header__nav .header__list {
+  display: flex;
+  gap: 30px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.header__link {
+  color: #fff;
+  text-decoration: none;
+  text-transform: uppercase;
+  font-size: 14px;
+  transition: all 0.3s ease;
+}
+
+.header__link:hover {
+  color: #e7f088;
+  text-shadow: 0 0 20px #e7f088;
+}
+
+/*  Кнопка */
+.header__btn {
+  background: linear-gradient(90deg, #e8f1bc, #e7f088);
+  color: #7133dd;
+  border: none;
+  border-radius: 50px;
+  padding: 10px 26px;
+  font-weight: 600;
+  box-shadow: 0 0 15px rgba(113, 51, 221, 0.5);
+  transition: all 0.3s ease;
+}
+
+.header__btn:hover {
+  background: linear-gradient(90deg, #8252f3, #e7f088);
+  box-shadow: 0 0 25px rgba(231, 240, 136, 0.7);
+  transform: scale(1.05);
+}
+
+/* 🍔 Бургер */
+.burger {
+  display: none;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 26px;
+  height: 20px;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  z-index: 5;
+
+  span {
+    display: block;
+    height: 3px;
+    background: #fff;
+    border-radius: 2px;
+    transition: 0.3s ease;
+  }
+
+  &.active span:nth-child(1) {
+    transform: rotate(45deg) translate(5px, 5px);
+  }
+
+  &.active span:nth-child(2) {
+    opacity: 0;
+  }
+
+  &.active span:nth-child(3) {
+    transform: rotate(-45deg) translate(5px, -5px);
+  }
+}
+
+/* 🪶 Центральний текст */
+.header__inner {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  z-index: 2;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  animation: fadeUp 1.8s ease-out forwards;
+  opacity: 0;
+}
+
+.header__title-box {
+  max-width: 900px;
+  padding: 0 1rem;
+  position: relative;
+}
+
+.header__title {
+  font-size: 78px;
+  font-weight: 800;
+  color: #c698dd;
+  text-shadow: 0 0 25px rgba(113, 51, 221, 0.7);
+}
+
+.header__subtitle {
+  font-size: 30px;
+  color: #e7f088;
+  font-weight: 500;
+  margin-top: 8px;
+}
+
+.header__motto {
+  font-size: 22px;
+  margin-top: 12px;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+/* 🌈 Сяйво ЗНИЗУ */
+.header__glow-bottom {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 650px;
+  background: radial-gradient(ellipse at 50% 0%,
+      rgba(190, 108, 214, 0.45),
+      rgba(255, 255, 255, 0) 65%);
+  pointer-events: none;
+  z-index: 1;
+  animation: glowPulse 6s ease-in-out infinite;
+}
+
+/* ✨ Анімації */
+@keyframes fadeUp {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -40%);
+    filter: blur(8px);
+  }
+
+  60% {
+    opacity: 1;
+    transform: translate(-50%, -50%);
+    filter: blur(0);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translate(-50%, -50%);
+  }
+}
+
+@keyframes glowPulse {
+
+  0%,
+  100% {
+    opacity: 0.5;
+    transform: scale(1);
+  }
+
+  50% {
+    opacity: 0.9;
+    transform: scale(1.03);
+  }
+}
+
+/* 📱 Адаптив */
+@media (max-width: 900px) {
+  .header__btn {
+    display: none;
+  }
+
+  .burger {
+    display: flex;
+  }
+
+  .header__nav {
+    position: absolute;
+    top: 84px;
+    right: 5%;
+    background: rgba(10, 2, 40, 0.96);
+    padding: 18px 20px;
+    border-radius: 14px;
+    transform: translateY(-150%);
+    transition: 0.35s ease;
+    opacity: 0;
+    visibility: hidden;
+    z-index: 4;
+
+    .header__list {
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    &.open {
+      transform: translateY(0);
+      opacity: 1;
+      visibility: visible;
+    }
+  }
+
+  .header__title {
+    font-size: 48px;
+  }
+
+  .header__subtitle {
+    font-size: 20px;
+  }
+}
+
+/* === Компактний хедер для сторінки Послуг === */
+.header.compact {
+  height: auto;
+  background: rgba(255, 255, 255, 0.95);
+  color: var(--dark-violet);
+  box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+  backdrop-filter: blur(6px);
+  padding: 0.5rem 0;
+
+  .header__logo {
+    width: 80px;
+    filter: none;
+  }
+
+  .brand-line {
+    color: var(--brand-violet);
+  }
+
+  .brand-line--accent {
+    color: var(--dark-violet);
+  }
+
+  .header__link {
+    color: var(--dark-violet);
+
+    &.active {
+      color: var(--brand-violet);
+      font-weight: 600;
+      text-shadow: 0 0 10px rgba(113, 51, 221, 0.2);
+    }
+
+    &:hover {
+      color: var(--brand-violet);
+    }
+  }
+
+  .header__btn {
+    display: none;
+  }
+
+  .header__inner,
+  .header__glow-bottom {
+    display: none;
+  }
+}
+
+/* === Ефект прилипаючої шапки === */
+.header.compact {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: auto;
+  background: rgba(255, 255, 255, 0.96);
+  color: var(--dark-violet);
+  box-shadow: 0 4px 25px rgba(0, 0, 0, 0.1);
+  backdrop-filter: blur(8px);
+  z-index: 1000;
+  transition: all 0.5s ease-in-out;
+  padding: 0.5rem 0;
+
+  .header__logo {
+    width: 80px;
+    filter: none;
+  }
+
+  .brand-line {
+    color: var(--brand-violet);
+  }
+
+  .brand-line--accent {
+    color: var(--dark-violet);
+  }
+
+  .header__link {
+    color: var(--dark-violet);
+    font-weight: 500;
+
+    &.active {
+      color: var(--brand-violet);
+      font-weight: 600;
+      text-shadow: 0 0 10px rgba(113, 51, 221, 0.2);
+    }
+
+    &:hover {
+      color: var(--brand-violet);
+    }
+  }
+
+  .header__btn,
+  .header__inner,
+  .header__glow-bottom {
+    display: none;
+  }
+}
+
+/* === Хедер для сторінки послуг === */
+.header.services-header {
+  height: 220px;
+  /* нижчий, ніж головний */
+  display: flex;
+  align-items: center;
+  background: linear-gradient(135deg, #0a0228 0%, #00070b 100%);
+  color: #fff;
+  overflow: hidden;
+  position: relative;
+
+  .header__container {
+    padding: 24px 0;
+  }
+
+  .header__btn,
+  .header__inner,
+  .header__glow-bottom {
+    display: none;
+  }
+
+  .header__link {
+    color: #fff;
+
+    &.active {
+      color: var(--soft-yellow);
+      text-shadow: 0 0 15px var(--soft-yellow);
+    }
+
+    &:hover {
+      color: var(--soft-yellow);
+    }
+  }
+
+  .brand-line {
+    color: #fff;
+  }
+
+  .brand-line--accent {
+    color: var(--soft-yellow);
+  }
+
+  @media (max-width: 900px) {
+    height: 180px;
+  }
+  
+  @media (max-width: 600px) {
+    height: 150px;
+  }
+}
